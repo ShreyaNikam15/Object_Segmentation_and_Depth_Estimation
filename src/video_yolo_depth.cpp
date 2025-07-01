@@ -24,8 +24,8 @@ int main(int argc, char *argv[])
     bool useGPU = false;
 
     // Initialize modules
-    YOLOv8SegDetector segmentor(modelPathYOLO, labelsPath, useGPU);
-    DepthAnything depthEstimator(modelPathDepth, useGPU);
+    YOLOv8SegDetector segmentor(yoloModelPath, labelsPath, useGPU);
+    DepthAnything depthEstimator(depthModelPath, useGPU);
 
     // Load class names and colors once
     std::vector<std::string> classNames = utils::getClassNames(labelsPath);
@@ -90,9 +90,9 @@ int main(int argc, char *argv[])
                 cv::Scalar meanDepth = cv::mean(depthROI, mask_binary);
 
                 // Clamp center point
-                float centerDepth = depthMap.at<float>(
-                    boxRect.y + boxRect.height / 2,
-                    boxRect.x + boxRect.width / 2);
+                // float centerDepth = depthMap.at<float>(
+                // boxRect.y + boxRect.height / 2,
+                // boxRect.x + boxRect.width / 2);
                 cv::Point centerPoint(
                     boxRect.x + boxRect.width / 2,
                     boxRect.y + boxRect.height / 2);
@@ -103,7 +103,7 @@ int main(int argc, char *argv[])
 
                 // Create label
                 std::string label = segmentor.getClassNames()[det.classId] +
-                                    " | C: " + std::to_string(centerDepth).substr(0, 4) + "m" +
+                                    // " | C: " + std::to_string(centerDepth).substr(0, 4) + "m" +
                                     " | M: " + std::to_string(meanDepth[0]).substr(0, 4) + "m";
 
                 std::cout << "Object: " << label << std::endl;
