@@ -1,0 +1,1 @@
+cd build/Debug && ./image_yolo_depth ../../models/yolov8n-seg.onnx ../../models/vits_metric_indoor.onnx ../../data/indoor.jpg ../../models/coco.names
