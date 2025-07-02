@@ -3,6 +3,9 @@
 #include "depth_anything.hpp"
 #include <iostream>
 #include <filesystem>
+#include <chrono>
+#include <iomanip>
+#include <sstream>
 int main(int argc, char *argv[])
 {
     if (argc < 5)
@@ -41,7 +44,17 @@ int main(int argc, char *argv[])
     int width = cap.get(cv::CAP_PROP_FRAME_WIDTH);
     int height = cap.get(cv::CAP_PROP_FRAME_HEIGHT);
     int fps = cap.get(cv::CAP_PROP_FPS);
-    std::string outputVideoPath = outputDir + "/yolo_depth_output.mp4";
+    // Generate a timestamp
+    auto now = std::chrono::system_clock::now();
+    std::time_t now_time = std::chrono::system_clock::to_time_t(now);
+    std::tm *local_tm = std::localtime(&now_time);
+
+    std::ostringstream timestampStream;
+    timestampStream << std::put_time(local_tm, "%Y%m%d_%H%M%S");
+    std::string timestamp = timestampStream.str();
+
+    // Output video path with timestamp
+    std::string outputVideoPath = outputDir + "/yolo_depth_output_" + timestamp + ".mp4";
     cv::VideoWriter writer(outputVideoPath, cv::VideoWriter::fourcc('m', 'p', '4', 'v'), fps, cv::Size(width * 2, height));
 
     cv::Mat frame;

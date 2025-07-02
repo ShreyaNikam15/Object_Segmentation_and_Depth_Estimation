@@ -34,8 +34,8 @@ cd cv-cpp
 
 - C++17 or later
 - CMake ≥ 3.14
-- OpenCV ≥ 4.5.5 _(automatically downloaded by `build.sh`)_
-- ONNX Runtime _(automatically downloaded by `build.sh`)_
+- OpenCV ≥ 4.5.5 _(automatically downloaded by `build.sh`in build/deps)_
+- ONNX Runtime _(automatically downloaded by `build.sh` in build/deps)_
 - CUDA Toolkit ≥ 11.0 _(optional, for GPU support)_
 
 ---
